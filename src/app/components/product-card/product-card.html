@@ -1,0 +1,30 @@
+<div class="card h-100 shadow-sm border-0">
+
+  <img [src]="producto.image"
+       class="card-img-top"
+       alt="{{ producto.name }}"
+       style="object-fit: cover; height: 180px;">
+
+  <div class="card-body">
+
+    <h5 class="fw-semibold">{{ producto.name }}</h5>
+
+    <p class="text-muted small mb-2">{{ producto.description }}</p>
+
+    <p class="fw-bold text-primary">{{ producto.price }} €</p>
+
+    <span class="badge bg-dark me-2">{{ producto.category }}</span>
+
+    <span class="badge"
+          [class.bg-success]="producto.active"
+          [class.bg-danger]="!producto.active">
+      {{ producto.active ? 'Activo' : 'Inactivo' }}
+    </span>
+
+    <button class="btn btn-danger btn-sm w-100 mt-3" (click)="eliminar()">
+      Eliminar producto
+    </button>
+
+  </div>
+
+</div>
